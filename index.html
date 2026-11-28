@@ -12,11 +12,11 @@
    PICTURE: el emblema de Alquimia grande en la portada, sobre un halo dorado; espacio editorial para fotos de modelos
    COLOUR and TYPE: blanco dominante, dorado de acento, cacao y arena como tierra; Cormorant Garamond (como el logo) + Jost
    LAYOUT: cabecera blanca, portada con texto y sello, editorial, vitrina en rejilla, banda cacao de políticas, pie cacao */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#16100b);--ink:light-dark(#2b1d12,#f3ebe0);--mute:light-dark(#7a6656,#bba894);
 --gold:#b8862f;--gold2:light-dark(#9a6d1f,#e2b85c);--goldg:linear-gradient(135deg,#8a5f1c,#d9ac4f 45%,#f3dc96 55%,#b8862f);
 --sand:light-dark(#f7f1e8,#21180f);--cacao:#3a2618;--cacao2:#2a1b10;--line:light-dark(#eadfce,#3a2a1c);--card:light-dark(#ffffff,#1d150e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
@@ -67,9 +67,9 @@ nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,border-color .3s}
 .card:hover{border-color:var(--gold);box-shadow:0 18px 40px rgba(120,80,30,.14)}
-.ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;border:0;padding:14px;width:100%}
-.ph.nf{background:var(--sand);position:relative}.ph.nf img{width:46%;opacity:.55}.ph.nf span{position:absolute;bottom:14px;font-size:13px;color:var(--mute)}
-.ph img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s}.card:hover .ph img{transform:scale(1.04)}
+.ph{aspect-ratio:1;background:#fff;display:block;border:0;padding:14px;width:100%;overflow:hidden;position:relative}
+.ph.nf{background:var(--sand);position:relative}.ph.nf img{width:46%;height:46%;margin:20% auto 0;opacity:.55}.ph.nf span{left:0;right:0;text-align:center}.ph.nf span{position:absolute;bottom:14px;font-size:13px;color:var(--mute)}
+.ph img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s}.card:hover .ph img{transform:scale(1.04)}
 .cb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:5px;flex:1;border-top:1px solid var(--line)}
 .house{font-size:13px;color:var(--gold2)}
 .card h3{font-size:22px;font-weight:600}
@@ -92,8 +92,8 @@ footer .logo img{width:64px;height:64px}
 dialog{border:1px solid var(--gold);padding:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(940px,94vw);max-height:90vh}
 dialog::backdrop{background:rgba(42,27,16,.6)}
 .md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;aspect-ratio:1}
-.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;padding:20px}
+.gal{display:flex;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;aspect-ratio:1}
+.gal img{flex:0 0 100%;width:100%;height:100%;min-width:0;object-fit:contain;scroll-snap-align:center;padding:20px}
 .dots{display:flex;gap:8px;justify-content:center;padding:8px;background:#fff}
 .dots button{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center}
 .dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#e4d6bf}.dots button[aria-current=true]::after{background:var(--gold)}
