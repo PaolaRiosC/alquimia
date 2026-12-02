@@ -45,7 +45,7 @@ nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--
 @keyframes glow{50%{transform:scale(1.04);opacity:.8}}.seal::before{animation:glow 6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.seal::before{animation:none}}
 .banner{background:#2a1b10;line-height:0}
-.banner img{width:100%;height:auto;max-height:82vh;object-fit:cover;object-position:center}
+.banner img{display:block;width:100%;height:auto}
 .hero{background:radial-gradient(70% 120% at 50% 0,light-dark(#fbf1dc,#2a1d10) 0,var(--bg) 70%)}
 .intro{text-align:center;display:grid;justify-items:center;gap:0}
 .intro p{margin-inline:auto}
@@ -156,10 +156,10 @@ dialog::backdrop{background:rgba(42,27,16,.6)}
 @media(prefers-reduced-motion:reduce){.alq .q,.alq .tw,.alq .flask{animation:none}}
 
 /* ---- animaciones ---- */
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes kb{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
 @keyframes sweep{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
 .banner{position:relative;overflow:hidden}
-.banner img{animation:kb 9s cubic-bezier(.2,.6,.2,1) both}
+.banner img{animation:kb 1.6s cubic-bezier(.2,.6,.2,1) both}
 .banner::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,236,190,.28),transparent);animation:sweep 7s 1.2s ease-in-out infinite;pointer-events:none}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .intro>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
